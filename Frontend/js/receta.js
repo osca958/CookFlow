@@ -3,6 +3,8 @@ const estado = document.getElementById('estado');
 const articulo = document.getElementById('receta');
 const mensaje = document.getElementById('mensaje');
 
+let recetaActual = null;
+
 function aviso(texto, error = false) {
   mensaje.textContent = texto;
   mensaje.className = 'mensaje' + (error ? ' error' : '');
@@ -23,6 +25,7 @@ async function cargar() {
       api('/recetas/' + id),
       api('/recetas/' + id + '/ingredientes')
     ]);
+    recetaActual = r;
 
     document.title = r.RECtitulo + ' - CookFlow';
     document.getElementById('titulo').textContent = r.RECtitulo;
@@ -47,20 +50,20 @@ async function cargar() {
 
     const ul = document.getElementById('ingredientes');
     if (ingredientes.length === 0) {
-      ul.innerHTML = '';
       const li = document.createElement('li');
       li.textContent = 'Esta receta aún no tiene ingredientes.';
-      ul.appendChild(li);
+      ul.replaceChildren(li);
     } else {
       ul.replaceChildren(...ingredientes.map(i => {
         const li = document.createElement('li');
-        const cant = [i.RIcantidad, i.RIunidad].filter(Boolean).join(' ');
+        const cant = [i.RIcantidad != null ? Number(i.RIcantidad) : '', i.RIunidad]
+          .filter(x => x !== '' && x != null).join(' ');
         li.textContent = (cant ? cant + ' de ' : '') + (i.INnombre || '');
         return li;
       }));
     }
 
-    pintarAcciones();
+    await pintarAcciones();
     articulo.hidden = false;
     estado.textContent = '';
   } catch (err) {
@@ -70,6 +73,7 @@ async function cargar() {
 
 async function pintarAcciones() {
   const acciones = document.getElementById('acciones');
+
   if (!getToken()) {
     const a = document.createElement('a');
     a.href = 'login.html?volver=' + encodeURIComponent('receta.html?id=' + id);
@@ -117,7 +121,27 @@ async function pintarAcciones() {
   });
 
   caja.append(select, anadir);
-  acciones.replaceChildren(fav, caja);
+  const botones = [fav, caja];
+
+  const u = getUsuario();
+  if (u && recetaActual && (u.USid === recetaActual.USid || u.USrol === 'admin')) {
+    const editar = document.createElement('a');
+    editar.className = 'btn btn-enlace';
+    editar.href = 'formulario-receta.html?id=' + id;
+    editar.textContent = '✏️ Editar';
+
+    const eliminar = boton('🗑 Eliminar', async () => {
+      if (!confirm('¿Eliminar esta receta? No se puede deshacer.')) return;
+      try {
+        await api('/recetas/' + id, { method: 'DELETE' });
+        location.href = 'index.html';
+      } catch (err) { aviso(err.message, true); }
+    });
+    eliminar.classList.add('btn-peligro');
+    botones.push(editar, eliminar);
+  }
+
+  acciones.replaceChildren(...botones);
 }
 
 cargar();

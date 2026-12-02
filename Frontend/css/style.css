@@ -133,3 +133,24 @@ nav a:hover, nav button:hover { color: var(--naranja); }
 .titulo-lista { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .titulo-lista h1 { margin: 0; }
 .nueva-lista input[type="text"] { width: 260px; }
+
+.formulario-ancho { max-width: 640px; }
+.formulario textarea {
+  padding: 10px 12px; font: inherit; resize: vertical;
+  border: 1px solid var(--borde); border-radius: 8px;
+}
+.formulario select {
+  padding: 10px 12px; font: inherit; background: #fff;
+  border: 1px solid var(--borde); border-radius: 8px;
+}
+.fila-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fila-doble > div { display: flex; flex-direction: column; gap: 8px; }
+
+.fila-ingrediente { display: flex; gap: 8px; margin-bottom: 8px; }
+.fila-ingrediente select { flex: 2; min-width: 0; }
+.fila-ingrediente .ing-cantidad { flex: 1; min-width: 0; }
+.fila-ingrediente .ing-unidad { flex: 1; min-width: 0; }
+.formulario small { color: var(--gris); font-weight: normal; }
+
+.btn-enlace { display: inline-block; text-decoration: none; }
+.btn-peligro { background: #c92a2a; }

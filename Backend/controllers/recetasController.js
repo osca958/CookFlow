@@ -55,23 +55,24 @@ exports.getRecetasPorCategoria = async (req, res) => {
     } catch (err) { manejarError(err, res, 'Error obteniendo recetas por categoría'); }
 };
 
+// POST /recetas
 exports.insertReceta = async (req, res) => {
     try {
-        const { titulo, descripcion, imagen, tiempo, dificultad, CAid } = req.body;
+        const { titulo, descripcion, imagen, tiempo, dificultad, CAid } = req.body || {};
         if (!titulo || !esIdValido(CAid)) {
             return res.status(400).json({ error: 'Faltan datos: titulo y CAid son obligatorios' });
         }
         const pool = await getConnection();
-        await pool.request()
+        const r = await pool.request()
             .input('titulo', titulo)
             .input('descripcion', descripcion)
             .input('imagen', imagen)
             .input('tiempo', tiempo)
             .input('dificultad', dificultad)
-            .input('USid', req.usuario.USid)      // del token
+            .input('USid', req.usuario.USid)
             .input('CAid', CAid)
             .execute('SP_InsertReceta');
-        res.status(201).json({ mensaje: 'Receta insertada correctamente' });
+        res.status(201).json({ id: r.recordset[0].id, mensaje: 'Receta insertada correctamente' });
     } catch (err) { manejarError(err, res, 'Error insertando receta'); }
 };
 
