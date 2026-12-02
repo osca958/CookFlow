@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurantes - CookFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="logo" href="index.html">🍳 CookFlow</a>
+    <nav id="nav"></nav>
+  </header>
+
+  <main class="contenedor">
+    <h1>Ranking de restaurantes</h1>
+    <div class="filtros">
+      <input id="buscador" type="search" placeholder="Buscar por nombre o tipo...">
+    </div>
+    <p id="estado" class="estado"></p>
+    <ol id="lista" class="ranking"></ol>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/restaurantes.js"></script>
+</body>
+</html>

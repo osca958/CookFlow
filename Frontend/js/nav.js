@@ -10,12 +10,14 @@
   };
 
   nav.appendChild(enlace('Recetas', 'index.html'));
+  nav.appendChild(enlace('Restaurantes', 'restaurantes.html'));
 
   if (getToken()) {
     nav.appendChild(enlace('Favoritos', 'favoritos.html'));
     nav.appendChild(enlace('Mis listas', 'listas.html'));
-        nav.appendChild(enlace('Nueva receta', 'formulario-receta.html'));
-
+    nav.appendChild(enlace('Nueva receta', 'formulario-receta.html'));
+    nav.appendChild(enlace('Mis visitas', 'visitas.html'));
+    
     const u = getUsuario();
     if (u && u.USrol === 'admin') {
       nav.appendChild(enlace('Admin', 'admin.html'));

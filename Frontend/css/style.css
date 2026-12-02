@@ -154,3 +154,6 @@ nav a:hover, nav button:hover { color: var(--naranja); }
 
 .btn-enlace { display: inline-block; text-decoration: none; }
 .btn-peligro { background: #c92a2a; }
+
+.ranking { list-style: none; padding: 0; }
+nav { flex-wrap: wrap; justify-content: flex-end; }
