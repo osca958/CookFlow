@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - CookFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="logo" href="index.html">🍳 CookFlow</a>
+    <nav id="nav"></nav>
+  </header>
+
+  <main class="contenedor">
+    <h1>Panel de administración</h1>
+
+    <div class="pestanas" id="pestanas">
+      <button data-tab="categorias" class="activa">Categorías</button>
+      <button data-tab="ingredientes">Ingredientes</button>
+      <button data-tab="restaurantes">Restaurantes</button>
+    </div>
+
+    <form id="form" class="nueva-lista"></form>
+    <p id="mensaje" class="mensaje"></p>
+    <ul id="lista" class="listas"></ul>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

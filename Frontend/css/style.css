@@ -157,3 +157,11 @@ nav a:hover, nav button:hover { color: var(--naranja); }
 
 .ranking { list-style: none; padding: 0; }
 nav { flex-wrap: wrap; justify-content: flex-end; }
+
+.pestanas { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--borde); }
+.pestanas button {
+  padding: 10px 16px; font: inherit; cursor: pointer; background: none;
+  border: none; border-bottom: 3px solid transparent; color: var(--gris);
+}
+.pestanas button.activa { color: var(--naranja); border-bottom-color: var(--naranja); }
+.nueva-lista input[type="text"] { width: 220px; }
