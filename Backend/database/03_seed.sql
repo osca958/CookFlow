@@ -172,3 +172,21 @@ UPDATE USUARIOS SET USrol = 'admin' WHERE USemail = 'cookflow@cookflow.com';
 
 -- Cantidades por persona (las recetas del seed se escribieron para 4)
 -- UPDATE RECETA_INGREDIENTES SET RIcantidad = ROUND(RIcantidad / 4.0, 2) WHERE ... (ya aplicado)
+
+UPDATE RECETAS SET RECimagen = v.img
+FROM RECETAS r
+JOIN (VALUES
+  ('Tortilla de patatas', 'img/tortilla-patatas.jpg'),
+  ('Gazpacho andaluz',    'img/gazpacho.jpg'),
+  ('Paella de pollo',     'img/paella-pollo.jpg'),
+  ('Spaghetti carbonara', 'img/carbonara.jpg'),
+  ('Ensalada César',      'img/ensalada-cesar.jpg'),
+  ('Lentejas estofadas',  'img/lentejas.jpg'),
+  ('Tarta de queso',      'img/tarta-queso.jpg'),
+  ('Pollo al ajillo',     'img/pollo-ajillo.jpg'),
+  ('Crema de calabacín',  'img/crema-calabacin.jpg'),
+  ('Salmón al horno',     'img/salmon-horno.jpg'),
+  ('Pizza margarita',     'img/pizza-margarita.jpg'),
+  ('Tiramisú',            'img/tiramisu.jpg')
+) v(titulo, img) ON v.titulo = r.RECtitulo;
+GO
