@@ -165,3 +165,5 @@ nav { flex-wrap: wrap; justify-content: flex-end; }
 }
 .pestanas button.activa { color: var(--naranja); border-bottom-color: var(--naranja); }
 .nueva-lista input[type="text"] { width: 220px; }
+
+h2 small { color: var(--gris); font-weight: normal; font-size: .8em; }

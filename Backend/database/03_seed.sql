@@ -169,3 +169,6 @@ ALTER TABLE RESTAURANTES ADD CONSTRAINT UQ_RESTAURANTES_nombre UNIQUE (RESnombre
 
 UPDATE USUARIOS SET USrol = 'admin' WHERE USemail = 'cookflow@cookflow.com';
 
+
+-- Cantidades por persona (las recetas del seed se escribieron para 4)
+-- UPDATE RECETA_INGREDIENTES SET RIcantidad = ROUND(RIcantidad / 4.0, 2) WHERE ... (ya aplicado)
