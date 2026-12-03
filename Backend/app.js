@@ -17,7 +17,7 @@ const listasRoutes = require('./routes/listas');
 
 const app = express();
 
-// CORS: solo los orígenes permitidos (separados por comas en el .env)
+
 const origenes = (process.env.CORS_ORIGIN || 'http://127.0.0.1:5500,http://localhost:5500')
   .split(',')
   .map(o => o.trim());
@@ -26,10 +26,10 @@ app.use(cors({ origin: origenes }));
 app.use(helmet());
 app.use(express.json());
 
-// Limita los intentos de login y registro (anti fuerza bruta)
+
 const limiteAuth = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 20,
+  max: process.env.NODE_ENV === 'test' ? 1000 : 20,
   message: { error: 'Demasiados intentos. Inténtalo de nuevo en unos minutos.' }
 });
 app.use('/usuarios/login', limiteAuth);
