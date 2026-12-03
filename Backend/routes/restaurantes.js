@@ -4,7 +4,7 @@ const auth = require('../middleware/auth');
 const soloAdmin = require('../middleware/soloAdmin');
 
 router.get('/', c.getRestaurantes);
-router.get('/ranking', c.getRanking);        // antes que /:id
+router.get('/ranking', c.getRanking);        
 router.get('/:id', c.getRestauranteById);
 
 router.post('/', auth, soloAdmin, c.insertRestaurante);
