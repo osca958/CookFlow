@@ -82,13 +82,25 @@ async function pintarAcciones() {
     return;
   }
 
-  const fav = boton('♥ Añadir a favoritos', async () => {
+    let esFavorita = false;
+  try {
+    const favs = await api('/favoritos');
+    esFavorita = favs.some(f => String(f.RECid) === String(id));
+  } catch (err) { /* si falla, se asume que no */ }
+
+  const fav = boton(esFavorita ? '♥ Quitar de favoritos' : '♡ Añadir a favoritos', async () => {
     try {
-      await api('/favoritos/' + id, { method: 'POST' });
-      aviso('Añadida a favoritos');
-    } catch (err) {
-      aviso(err.message.includes('Ya existe') ? 'Ya está en tus favoritos' : err.message, true);
-    }
+      if (esFavorita) {
+        await api('/favoritos/' + id, { method: 'DELETE' });
+        esFavorita = false;
+        aviso('Quitada de favoritos');
+      } else {
+        await api('/favoritos/' + id, { method: 'POST' });
+        esFavorita = true;
+        aviso('Añadida a favoritos');
+      }
+      fav.textContent = esFavorita ? '♥ Quitar de favoritos' : '♡ Añadir a favoritos';
+    } catch (err) { aviso(err.message, true); }
   });
 
   const caja = document.createElement('span');

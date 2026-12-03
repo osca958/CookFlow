@@ -1,33 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CookFlow</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="cabecera">
-    <a class="logo" href="index.html">🍳 CookFlow</a>
-    <nav id="nav"></nav>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CookFlow</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="cabecera">
+      <a class="logo" href="index.html">🍳 CookFlow</a>
+      <nav id="nav"></nav>
+    </header>
 
-  <main class="contenedor">
-    <h1>Recetas</h1>
+    <main class="contenedor">
+      <section class="hero">
+        <h1>Cocina, planifica y descubre</h1>
+        <p>
+          Encuentra recetas, prepara tu lista de la compra y valora tus
+          restaurantes favoritos.
+        </p>
+      </section>
 
-    <div class="filtros">
-      <input id="buscador" type="search" placeholder="Buscar receta...">
-      <select id="categoria">
-        <option value="">Todas las categorías</option>
-      </select>
-    </div>
+      <div class="filtros">
+        <input id="buscador" type="search" placeholder="Buscar receta..." />
+        <select id="categoria">
+          <option value="">Todas las categorías</option>
+        </select>
+      </div>
 
-    <p id="estado" class="estado"></p>
-    <section id="lista" class="rejilla"></section>
-  </main>
+      <p id="estado" class="estado"></p>
+      <section id="lista" class="rejilla"></section>
+    </main>
+    <footer class="pie">
+      CookFlow · Proyecto de grado ·
+      <a href="https://github.com/osca958/CookFlow">GitHub</a>
+    </footer>
 
-  <script src="js/api.js"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/listado.js"></script>
-</body>
+    <script src="js/api.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/listado.js"></script>
+  </body>
 </html>

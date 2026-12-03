@@ -1,47 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Restaurante - CookFlow</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="cabecera">
-    <a class="logo" href="index.html">🍳 CookFlow</a>
-    <nav id="nav"></nav>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurante - CookFlow</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="cabecera">
+      <a class="logo" href="index.html">🍳 CookFlow</a>
+      <nav id="nav"></nav>
+    </header>
 
-  <main class="contenedor">
-    <a href="restaurantes.html" class="volver">← Ranking</a>
-    <p id="estado" class="estado"></p>
+    <main class="contenedor">
+      <a href="restaurantes.html" class="volver">← Ranking</a>
+      <p id="estado" class="estado"></p>
 
-    <article id="restaurante" hidden>
-      <h1 id="nombre"></h1>
-      <div id="datos" class="etiquetas"></div>
+      <article id="restaurante" hidden>
+        <h1 id="nombre"></h1>
+        <div id="datos" class="etiquetas"></div>
 
-      <form id="form" class="formulario formulario-ancho" hidden>
-        <h2 id="titulo-form">Tu visita</h2>
-        <label for="puntuacion">Puntuación</label>
-        <select id="puntuacion" required>
-          <option value="5">5 ⭐⭐⭐⭐⭐</option>
-          <option value="4">4 ⭐⭐⭐⭐</option>
-          <option value="3">3 ⭐⭐⭐</option>
-          <option value="2">2 ⭐⭐</option>
-          <option value="1">1 ⭐</option>
-        </select>
-        <label for="comentario">Comentario (opcional)</label>
-        <textarea id="comentario" rows="3" maxlength="500"></textarea>
-        <p id="mensaje" class="mensaje"></p>
-        <button class="btn" type="submit">Guardar visita</button>
-      </form>
+        <form id="form" class="formulario formulario-ancho" hidden>
+          <h2 id="titulo-form">Tu visita</h2>
+          <label for="puntuacion">Puntuación</label>
+          <select id="puntuacion" required>
+            <option value="5">5 ⭐⭐⭐⭐⭐</option>
+            <option value="4">4 ⭐⭐⭐⭐</option>
+            <option value="3">3 ⭐⭐⭐</option>
+            <option value="2">2 ⭐⭐</option>
+            <option value="1">1 ⭐</option>
+          </select>
+          <label for="comentario">Comentario (opcional)</label>
+          <textarea id="comentario" rows="3" maxlength="500"></textarea>
+          <p id="mensaje" class="mensaje"></p>
+          <button class="btn" type="submit">Guardar visita</button>
+        </form>
 
-      <p id="login" hidden><a href="#">Inicia sesión para registrar tu visita</a></p>
-    </article>
-  </main>
-
-  <script src="js/api.js"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/restaurante.js"></script>
-</body>
+        <p id="login" hidden>
+          <a href="#">Inicia sesión para registrar tu visita</a>
+        </p>
+      </article>
+    </main>
+    <footer class="pie">
+      CookFlow · Proyecto de grado ·
+      <a href="https://github.com/osca958/CookFlow">GitHub</a>
+    </footer>
+    <script src="js/api.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/restaurante.js"></script>
+  </body>
 </html>

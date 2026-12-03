@@ -1,58 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Receta - CookFlow</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="cabecera">
-    <a class="logo" href="index.html">🍳 CookFlow</a>
-    <nav id="nav"></nav>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Receta - CookFlow</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="cabecera">
+      <a class="logo" href="index.html">🍳 CookFlow</a>
+      <nav id="nav"></nav>
+    </header>
 
-  <main class="contenedor">
-    <form id="form" class="formulario formulario-ancho">
-      <h1 id="titulo-pagina">Nueva receta</h1>
+    <main class="contenedor">
+      <form id="form" class="formulario formulario-ancho">
+        <h1 id="titulo-pagina">Nueva receta</h1>
 
-      <label for="titulo">Título</label>
-      <input id="titulo" type="text" required maxlength="150">
+        <label for="titulo">Título</label>
+        <input id="titulo" type="text" required maxlength="150" />
 
-      <label for="categoria">Categoría</label>
-      <select id="categoria" required></select>
+        <label for="categoria">Categoría</label>
+        <select id="categoria" required></select>
 
-      <div class="fila-doble">
-        <div>
-          <label for="tiempo">Tiempo (minutos)</label>
-          <input id="tiempo" type="number" min="1" max="1440">
+        <div class="fila-doble">
+          <div>
+            <label for="tiempo">Tiempo (minutos)</label>
+            <input id="tiempo" type="number" min="1" max="1440" />
+          </div>
+          <div>
+            <label for="dificultad">Dificultad</label>
+            <select id="dificultad">
+              <option>Fácil</option>
+              <option selected>Media</option>
+              <option>Difícil</option>
+            </select>
+          </div>
         </div>
-        <div>
-          <label for="dificultad">Dificultad</label>
-          <select id="dificultad">
-            <option>Fácil</option>
-            <option selected>Media</option>
-            <option>Difícil</option>
-          </select>
-        </div>
-      </div>
 
-      <label for="imagen">Imagen (URL, opcional)</label>
-      <input id="imagen" type="text" maxlength="255" placeholder="https://... o img/foto.jpg">
-      <label for="descripcion">Preparación</label>
-      <textarea id="descripcion" rows="7" required></textarea>
+        <label for="imagen">Imagen (URL, opcional)</label>
+        <input
+          id="imagen"
+          type="text"
+          maxlength="255"
+          placeholder="https://... o img/foto.jpg"
+        />
+        <label for="descripcion">Preparación</label>
+        <textarea id="descripcion" rows="7" required></textarea>
 
-      <label>Ingredientes <small>(cantidades para 1 persona)</small></label>
-      <div id="ingredientes"></div>
-      <button type="button" id="anadir" class="btn-quitar btn-inline">+ Añadir ingrediente</button>
+        <label>Ingredientes <small>(cantidades para 1 persona)</small></label>
+        <div id="ingredientes"></div>
+        <button type="button" id="anadir" class="btn-quitar btn-inline">
+          + Añadir ingrediente
+        </button>
 
-      <p id="mensaje" class="mensaje error"></p>
-      <button class="btn" type="submit">Guardar receta</button>
-    </form>
-  </main>
-
-  <script src="js/api.js"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/formulario-receta.js"></script>
-</body>
+        <p id="mensaje" class="mensaje error"></p>
+        <button class="btn" type="submit">Guardar receta</button>
+      </form>
+    </main>
+    <footer class="pie">
+      CookFlow · Proyecto de grado ·
+      <a href="https://github.com/osca958/CookFlow">GitHub</a>
+    </footer>
+    <script src="js/api.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/formulario-receta.js"></script>
+  </body>
 </html>

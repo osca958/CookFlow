@@ -167,3 +167,35 @@ nav { flex-wrap: wrap; justify-content: flex-end; }
 .nueva-lista input[type="text"] { width: 220px; }
 
 h2 small { color: var(--gris); font-weight: normal; font-size: .8em; }
+
+@media (max-width: 640px) {
+  .cabecera { flex-direction: column; gap: 10px; padding: 12px 16px; }
+  nav { flex-wrap: wrap; justify-content: center; gap: 10px 14px; font-size: .95rem; }
+
+  .contenedor { padding: 16px; }
+  .rejilla { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .tarjeta .foto { height: 110px; }
+
+  .formulario { margin: 16px auto; padding: 18px; }
+  .fila-doble { grid-template-columns: 1fr; }
+
+  .fila-ingrediente { flex-wrap: wrap; }
+  .fila-ingrediente select { flex: 1 1 100%; }
+
+  .nueva-lista input[type="text"] { width: 100%; }
+  .lista-item { flex-direction: column; align-items: flex-start; }
+  .acciones { flex-direction: column; align-items: stretch; }
+  .caja-lista { margin-left: 0; display: flex; }
+  .caja-lista select { flex: 1; min-width: 0; }
+  .foto-detalle { height: 180px; }
+}
+
+.hero { margin-bottom: 20px; }
+.hero h1 { margin: 0 0 6px; font-size: 2rem; }
+.hero p { margin: 0; color: var(--gris); }
+
+.pie {
+  margin-top: 40px; padding: 20px; text-align: center;
+  color: var(--gris); font-size: .85rem; border-top: 1px solid var(--borde);
+}
+.pie a { color: var(--naranja); }
