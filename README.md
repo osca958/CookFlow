@@ -10,7 +10,7 @@ Proyecto del grado: base de datos en **SQL Server**, API REST en **Node.js + Exp
 - Registro e inicio de sesión (contraseñas cifradas con bcrypt, autenticación con JWT).
 - Crear, editar y eliminar recetas propias, con ingredientes dinámicos.
 - Favoritos.
-- Listas de la compra con nombre editable: se indica el número de personas y se añaden recetas; los ingredientes repetidos se suman.
+- Listas de la compra con nombre editable: se indica el número de personas, se añaden recetas y los ingredientes repetidos se suman.
 - Restaurantes: ranking por puntuación media y registro de visitas con nota y comentario.
 - Panel de administración (categorías, ingredientes y restaurantes) y edición de cualquier receta, solo para el rol `admin`.
 
@@ -19,15 +19,17 @@ Proyecto del grado: base de datos en **SQL Server**, API REST en **Node.js + Exp
 ```
 COOKFLOW/
   Backend/
-    app.js
-    controllers/     lógica de cada recurso
-    routes/          rutas de la API
-    middleware/      auth (JWT) y soloAdmin
-    db/              conexión y utilidades
-    scripts/         seedUsuarios.js
-    database/        scripts SQL
+    app.js            configuración de Express (CORS, helmet, rutas)
+    server.js         arranque del servidor
+    controllers/      lógica de cada recurso
+    routes/           rutas de la API
+    middleware/       auth (JWT) y soloAdmin
+    db/               conexión y utilidades
+    scripts/          seedUsuarios.js
+    database/         scripts SQL
+    tests/            pruebas automáticas (Jest + Supertest)
   Frontend/
-    *.html, css/, js/
+    *.html, css/, js/, img/
 ```
 
 ## Requisitos
@@ -46,10 +48,10 @@ Ejecuta en SSMS, en este orden, los scripts de `Backend/database/`:
 2. `01_tablas.sql`
 3. `02_procedimientos.sql`
 
-Crea un login de SQL Server para la aplicación (cambia la contraseña) y activa el modo de autenticación mixto:
+Crea un login de SQL Server para la aplicación (elige tu propia contraseña) y activa el modo de autenticación mixto:
 
 ```sql
-CREATE LOGIN cookflow_app WITH PASSWORD = 'TuPasswordSegura123!';
+CREATE LOGIN cookflow_app WITH PASSWORD = '<tu_contraseña>';
 USE CookFlow;
 CREATE USER cookflow_app FOR LOGIN cookflow_app;
 ALTER ROLE db_datareader ADD MEMBER cookflow_app;
@@ -71,26 +73,34 @@ DB_SERVER=localhost
 DB_INSTANCE=SQLEXPRESS01
 DB_NAME=CookFlow
 DB_USER=cookflow_app
-DB_PASSWORD=...
-JWT_SECRET=una_cadena_larga_y_aleatoria
+DB_PASSWORD=
+JWT_SECRET=
 JWT_EXPIRES=2h
+CORS_ORIGIN=http://127.0.0.1:5500,http://localhost:5500
+SEED_ADMIN_PASSWORD=
 ```
 
-Genera el secreto con:
-`node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
+Genera el secreto JWT con:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+El `.env` nunca debe subirse al repositorio (ya está en `.gitignore`).
 
 ### 3. Datos de ejemplo (opcional)
 
-```bash
-node scripts/seedUsuarios.js
-```
-
-Después ejecuta `database/03_seed.sql` en SSMS (el orden importa: los usuarios se crean con Node porque sus contraseñas van cifradas).
+1. Define `SEED_ADMIN_PASSWORD` en el `.env` (contraseña del usuario administrador).
+2. Crea los usuarios (sus contraseñas se guardan cifradas, por eso se hace con Node):
+   ```bash
+   node scripts/seedUsuarios.js
+   ```
+3. Ejecuta `database/03_seed.sql` en SSMS.
 
 ### 4. Arrancar
 
 ```bash
-node app.js
+npm start        # o: npm run dev (se reinicia al guardar)
 ```
 
 API en `http://localhost:3000`. Abre `Frontend/index.html` con Live Server.
@@ -99,11 +109,11 @@ API en `http://localhost:3000`. Abre `Frontend/index.html` con Live Server.
 
 | Email | Contraseña | Rol |
 |---|---|---|
-| cookflow@cookflow.com | CookFlow2026! | admin |
+| cookflow@cookflow.com | la definida en `SEED_ADMIN_PASSWORD` | admin |
 | marta@demo.com | demo1234 | usuario |
 | luis@demo.com | demo1234 | usuario |
 
-Son credenciales de demostración; no las uses en un entorno real.
+Las cuentas demo son solo para pruebas locales.
 
 ## API
 
@@ -115,26 +125,42 @@ Las rutas protegidas necesitan la cabecera `Authorization: Bearer <token>` (el t
 | `/categorias` | GET | POST, PUT, DELETE (admin) |
 | `/ingredientes` | GET (`?buscar=`) | POST, PUT, DELETE (admin) |
 | `/restaurantes` | GET, `/ranking`, `/:id` | POST, PUT, DELETE (admin) |
-| `/usuarios` | POST `/registro`, `/login` | GET, PUT, DELETE (solo la propia cuenta) |
+| `/usuarios` | POST `/registro`, `/login` | GET `/:id` y PUT/DELETE (solo la propia cuenta o admin); GET `/` solo admin |
 | `/visitas` | - | GET, POST, PUT `/:RESid`, DELETE `/:RESid` |
 | `/favoritos` | - | GET, POST `/:RECid`, DELETE `/:RECid` |
-| `/listas` | - | GET, POST, PUT `/:id`, DELETE `/:id`, `/:id/items`, `/:id/receta/:RECid` |
+| `/listas` | - | GET, POST, PUT `/:id`, DELETE `/:id`, `/:id/items`, `/:id/receta/:RECid` (solo del propietario) |
 
 ## Seguridad
 
 - Contraseñas con bcrypt; el hash nunca se devuelve por la API.
 - JWT con caducidad (2 h) y rol incluido.
-- Todas las consultas usan procedimientos almacenados con parámetros (sin concatenar SQL).
-- El usuario sale del token, no del cuerpo de la petición.
-- `.env` está en `.gitignore`.
+- Rutas de escritura de catálogos solo para administradores; el usuario sale siempre del token, no del cuerpo de la petición.
+- Cada usuario solo accede a sus propias listas, visitas y favoritos.
+- CORS restringido a los orígenes de `CORS_ORIGIN`, cabeceras con `helmet` y límite de intentos en login y registro.
+- Consultas mediante procedimientos almacenados con parámetros (sin concatenar SQL).
+- Credenciales y clave JWT en variables de entorno, fuera del repositorio.
+- Para producción: HTTPS, y sustituir el token en `localStorage` por una cookie `httpOnly`, `Secure` y `SameSite` con protección CSRF.
+
+## Pruebas automáticas
+
+Las pruebas (Jest + Supertest) comprueban autenticación, permisos y listas de la compra (escalado por personas, suma de repetidos y aislamiento entre usuarios). Se ejecutan contra una base aparte, `CookFlow_test`, y un guardián impide usar cualquier base que no acabe en `_test`.
+
+1. Crea `CookFlow_test` y carga en ella los scripts `01`, `02` y `03` (cambiando el nombre de la base).
+2. Crea los usuarios con `DB_NAME=CookFlow_test`.
+3. Copia `.env.test.example` a `.env.test` y rellénalo.
+4. Ejecuta:
+   ```bash
+   npm test
+   ```
 
 ## Estado del proyecto
 
 - [x] Base de datos y procedimientos almacenados
 - [x] API completa con autenticación y roles
 - [x] Frontend: recetas, favoritos, listas, restaurantes y panel de admin
-- [ ] Imágenes de las recetas
-- [ ] Adaptación completa a móvil
+- [x] Imágenes de recetas
+- [x] Pruebas automáticas
+- [ ] Memoria del proyecto
 - [ ] Despliegue
 
 ## Autor
