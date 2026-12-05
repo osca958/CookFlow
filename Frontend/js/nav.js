@@ -17,6 +17,7 @@
     nav.appendChild(enlace('Mis listas', 'listas.html'));
     nav.appendChild(enlace('Nueva receta', 'formulario-receta.html'));
     nav.appendChild(enlace('Mis visitas', 'visitas.html'));
+    nav.appendChild(enlace('Mis restaurantes', 'misrestaurantes.html'));
     
     const u = getUsuario();
     if (u && u.USrol === 'admin') {

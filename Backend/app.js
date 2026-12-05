@@ -32,6 +32,8 @@ const limiteAuth = rateLimit({
   max: process.env.NODE_ENV === 'test' ? 1000 : 20,
   message: { error: 'Demasiados intentos. Inténtalo de nuevo en unos minutos.' }
 });
+app.use('/listas/:id/enviar', rateLimit({ windowMs: 60 * 60 * 1000, max: 10,
+  message: { error: 'Demasiados envíos. Inténtalo más tarde.' } }));
 app.use('/usuarios/login', limiteAuth);
 app.use('/usuarios/registro', limiteAuth);
 

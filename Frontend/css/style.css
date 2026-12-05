@@ -199,3 +199,39 @@ h2 small { color: var(--gris); font-weight: normal; font-size: .8em; }
   color: var(--gris); font-size: .85rem; border-top: 1px solid var(--borde);
 }
 .pie a { color: var(--naranja); }
+
+/* Mis restaurantes */
+.nueva-lista input[type="text"] {
+  flex: 1 1 180px;
+  min-width: 0;
+  width: auto;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.lista-item > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.lista-item .etiquetas { margin-top: 2px; flex-wrap: wrap; }
+.lista-item .caja-lista { margin-left: 0; flex-shrink: 0; }
+.lista-item .caja-lista .btn-quitar { color: var(--texto); border-color: var(--borde); }
+.lista-item .caja-lista .btn-quitar:hover { background: #f4f0e8; }
+.lista-item .caja-lista .btn-quitar:last-child { color: #c92a2a; border-color: #f1c0c0; }
+.lista-item .caja-lista .btn-quitar:last-child:hover { background: #fff5f5; }
+
+.nota-privada {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: .75rem;
+  color: var(--gris);
+  background: #f4f0e8;
+  border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+  .nueva-lista input[type="text"] { flex: 1 1 100%; }
+  .nueva-lista .btn { width: 100%; }
+  .lista-item .caja-lista { width: 100%; }
+  .lista-item .caja-lista .btn-quitar { flex: 1; }
+}

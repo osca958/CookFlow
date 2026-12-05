@@ -3,6 +3,8 @@ const { esIdValido, manejarError } = require('../db/helpers');
 
 const paxValido = (p) => Number.isInteger(Number(p)) && Number(p) >= 1 && Number(p) <= 50;
 
+const nodemailer = require('nodemailer');
+
 exports.getListas = async (req, res) => {
     try {
         const pool = await getConnection();
@@ -133,4 +135,43 @@ exports.addReceta = async (req, res) => {
         if (ok === -1) return res.status(404).json({ error: 'Receta no encontrada' });
         res.status(201).json({ mensaje: 'Ingredientes de la receta añadidos a la lista' });
     } catch (err) { manejarError(err, res, 'Error añadiendo la receta a la lista'); }
+};
+
+exports.enviarLista = async (req, res) => {
+    try {
+        if (!esIdValido(req.params.id)) return res.status(400).json({ error: 'Id no válido' });
+        if (!process.env.SMTP_HOST) return res.status(503).json({ error: 'El envío de correo no está configurado' });
+
+        const pool = await getConnection();
+        const cab = await pool.request()
+            .input('LCid', req.params.id).input('USid', req.usuario.USid).execute('SP_GetListaById');
+        if (cab.recordset.length === 0) return res.status(404).json({ error: 'Lista no encontrada' });
+
+        const items = (await pool.request()
+            .input('LCid', req.params.id).input('USid', req.usuario.USid).execute('SP_GetItemsLista')).recordset;
+        if (items.length === 0) return res.status(400).json({ error: 'La lista está vacía' });
+
+        const usuario = (await pool.request().input('USid', req.usuario.USid).execute('SP_GetUsuarioById')).recordset[0];
+
+        const lineas = items.map(i => {
+            const cant = [i.LCcantidad != null ? Number(i.LCcantidad) : '', i.LCunidad].filter(x => x !== '' && x != null).join(' ');
+            return '- ' + (cant ? cant + ' de ' : '') + i.INnombre;
+        });
+        const texto = `Hola ${usuario.USnombre},\n\nTu lista "${cab.recordset[0].LCnombre}" ` +
+            `(${cab.recordset[0].LCpax} persona/s):\n\n${lineas.join('\n')}\n\nCookFlow`;
+
+        const transporter = nodemailer.createTransport({
+            host: process.env.SMTP_HOST,
+            port: Number(process.env.SMTP_PORT) || 587,
+            secure: Number(process.env.SMTP_PORT) === 465,
+            auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+        });
+        await transporter.sendMail({
+            from: process.env.MAIL_FROM,
+            to: usuario.USemail,
+            subject: 'Tu lista de la compra: ' + cab.recordset[0].LCnombre,
+            text: texto
+        });
+        res.json({ mensaje: 'Lista enviada a ' + usuario.USemail });
+    } catch (err) { manejarError(err, res, 'No se pudo enviar el correo'); }
 };

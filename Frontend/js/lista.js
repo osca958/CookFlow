@@ -2,6 +2,7 @@ const id = new URLSearchParams(location.search).get('id');
 const estado = document.getElementById('estado');
 const ul = document.getElementById('items');
 let nombreActual = '';
+let datosLista = null;
 
 if (!getToken()) location.href = 'login.html?volver=' + encodeURIComponent('lista.html?id=' + id);
 
@@ -48,6 +49,13 @@ document.getElementById('renombrar').addEventListener('click', async () => {
   try {
     await api('/listas/' + id, { method: 'PUT', body: JSON.stringify({ nombre: nuevo.trim() }) });
     cargar();
+  } catch (err) { estado.textContent = err.message; }
+});
+
+document.getElementById('enviar').addEventListener('click', async () => {
+  try {
+    const r = await api('/listas/' + id + '/enviar', { method: 'POST' });
+    estado.textContent = r.mensaje;
   } catch (err) { estado.textContent = err.message; }
 });
 

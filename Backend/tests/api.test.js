@@ -86,3 +86,28 @@ describe('Listas de la compra', () => {
     });
   });
 });
+
+
+describe('Restaurantes propios', () => {
+  let resId;
+  beforeAll(async () => {
+    const r = await request(app).post('/restaurantes/mios').set(auth(marta))
+      .send({ nombre: 'Test privado ' + Date.now() });
+    resId = r.body.id;
+  });
+  afterAll(async () => { await request(app).delete('/restaurantes/mios/' + resId).set(auth(marta)); });
+
+  test('otro usuario no lo ve', async () => {
+    expect((await request(app).get('/restaurantes/' + resId).set(auth(luis))).status).toBe(404);
+  });
+  test('otro usuario no puede valorarlo', async () => {
+    const r = await request(app).post('/visitas').set(auth(luis)).send({ RESid: resId, puntuacion: 4 });
+    expect(r.status).toBe(404);
+  });
+  test('otro usuario no puede borrarlo', async () => {
+    expect((await request(app).delete('/restaurantes/mios/' + resId).set(auth(luis))).status).toBe(404);
+  });
+  test('el propietario sí lo ve', async () => {
+    expect((await request(app).get('/restaurantes/' + resId).set(auth(marta))).status).toBe(200);
+  });
+});
