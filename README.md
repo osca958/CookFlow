@@ -160,7 +160,7 @@ Las pruebas (Jest + Supertest) comprueban autenticación, permisos y listas de l
 - [x] Frontend: recetas, favoritos, listas, restaurantes y panel de admin
 - [x] Imágenes de recetas
 - [x] Pruebas automáticas
-- [ ] Memoria del proyecto
+- [x] Memoria del proyecto
 - [ ] Despliegue
 
 ## Autor
